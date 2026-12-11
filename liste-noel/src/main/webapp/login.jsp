@@ -9,8 +9,23 @@
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body class="centered-page">
+
+    <!-- Boules de neige décoratives (n'empêchent pas de cliquer) -->
+    <div class="neige" aria-hidden="true">
+        <span class="boule"></span>
+        <span class="boule"></span>
+        <span class="boule"></span>
+        <span class="boule"></span>
+        <span class="boule"></span>
+        <span class="boule"></span>
+        <span class="boule"></span>
+        <span class="boule"></span>
+        <span class="boule"></span>
+        <span class="boule"></span>
+    </div>
+
     <div class="card login-card">
-        <h1>Liste de Noël</h1>
+        <h1>🎄 Liste de Noël</h1>
         <p>Entre le mot de passe partagé pour accéder aux idées cadeaux.</p>
 
         <c:if test="${not empty erreur}">

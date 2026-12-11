@@ -9,8 +9,23 @@
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
+
+    <!-- Boules de neige décoratives (n'empêchent pas de cliquer) -->
+    <div class="neige" aria-hidden="true">
+        <span class="boule"></span>
+        <span class="boule"></span>
+        <span class="boule"></span>
+        <span class="boule"></span>
+        <span class="boule"></span>
+        <span class="boule"></span>
+        <span class="boule"></span>
+        <span class="boule"></span>
+        <span class="boule"></span>
+        <span class="boule"></span>
+    </div>
+
     <header class="topbar">
-        <h1>Ma Liste de Noël</h1>
+        <h1>🎄 Ma Liste de Noël</h1>
         <a href="${pageContext.request.contextPath}/logout" class="btn-secondary">Déconnexion</a>
     </header>
 

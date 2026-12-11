@@ -1,55 +1,45 @@
+/* =========================================
+   1. PALETTE ROUGE & VERT DE NOËL
+   ========================================= */
 :root {
-    --bg: #f6f7f9;
-    --card: #ffffff;
-    --text: #1f2937;
-    --muted: #6b7280;
-    --accent: #b91c1c;
-    --accent-hover: #991b1b;
-    --green: #15803d;
-    --border: #e5e7eb;
+    --fond-page: #edf2f0;        /* Blanc neige légèrement grisé pour voir les boules */
+    --fond-carte: #ffffff;       /* Blanc pur pour les cartes */
+    --vert-sapin: #14532d;       /* Vert foncé pour le bandeau et les titres */
+    --vert-noel: #15803d;        /* Vert franc pour les filtres et cadeaux pris */
+    --vert-clair: #dcfce7;       /* Vert pastel pour le bouton "Réservé" */
+    --rouge-noel: #dc2626;       /* Rouge vif pour les prix et boutons d'action */
+    --rouge-survol: #b91c1c;     /* Rouge plus foncé au survol */
+    --rouge-clair: #fee2e2;      /* Rouge doux pour le fond du prix et les erreurs */
+    --texte: #1f2937;            /* Gris anthracite très lisible */
+    --texte-secondaire: #4b5563; /* Gris moyen pour les descriptions */
+    --bordure: #d1d5db;          /* Bordure grise discrète */
 }
 
+/* =========================================
+   2. RÉGLAGES GÉNÉRAUX
+   ========================================= */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: system-ui, -apple-system, sans-serif;
 }
 
 body {
-    background-color: var(--bg);
-    color: var(--text);
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: var(--fond-page);
+    color: var(--texte);
     line-height: 1.5;
 }
 
+/* =========================================
+   3. PAGE DE CONNEXION (login.jsp)
+   ========================================= */
 .centered-page {
     display: flex;
     align-items: center;
     justify-content: center;
     min-height: 100vh;
     padding: 1rem;
-}
-
-.topbar {
-    background: var(--card);
-    border-bottom: 1px solid var(--border);
-    padding: 1rem 2rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.container {
-    max-width: 960px;
-    margin: 2rem auto;
-    padding: 0 1rem;
-}
-
-.card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 1.5rem;
 }
 
 .login-card {
@@ -60,6 +50,16 @@ body {
     gap: 1rem;
 }
 
+.login-card h1 {
+    color: var(--vert-sapin);
+    font-size: 1.6rem;
+}
+
+.login-card p {
+    color: var(--texte-secondaire);
+    font-size: 0.95rem;
+}
+
 .login-card form {
     display: flex;
     flex-direction: column;
@@ -68,46 +68,50 @@ body {
 
 input[type="password"] {
     padding: 0.7rem;
-    border: 1px solid var(--border);
+    border: 1px solid var(--bordure);
     border-radius: 6px;
     font-size: 1rem;
 }
 
-button, .btn-secondary {
-    padding: 0.65rem 1rem;
-    border-radius: 6px;
-    border: none;
-    cursor: pointer;
-    font-weight: 600;
-    text-decoration: none;
-    font-size: 0.9rem;
-}
-
-.btn-primary {
-    background: var(--accent);
-    color: white;
-}
-
-.btn-primary:hover {
-    background: var(--accent-hover);
-}
-
-.btn-secondary {
-    background: var(--border);
-    color: var(--text);
-}
-
-.btn-reserved {
-    background: #dcfce7;
-    color: var(--green);
+input[type="password"]:focus {
+    outline: 2px solid var(--vert-noel);
+    border-color: var(--vert-noel);
 }
 
 .alert-error {
-    background: #fee2e2;
-    color: #991b1b;
-    padding: 0.6rem;
+    background-color: var(--rouge-clair);
+    color: var(--rouge-noel);
+    border: 1px solid #fca5a5;
+    padding: 0.6rem 0.8rem;
     border-radius: 6px;
     font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* =========================================
+   4. BANDEAU DU HAUT (liste.jsp)
+   ========================================= */
+.topbar {
+    background-color: var(--vert-sapin);
+    border-bottom: 4px solid var(--rouge-noel);
+    color: #ffffff;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.topbar h1 {
+    font-size: 1.5rem;
+}
+
+/* =========================================
+   5. CONTENEUR ET FILTRES
+   ========================================= */
+.container {
+    max-width: 960px;
+    margin: 2rem auto;
+    padding: 0 1rem;
 }
 
 .filters {
@@ -117,20 +121,32 @@ button, .btn-secondary {
 }
 
 .filter-btn {
-    background: var(--card);
-    border: 1px solid var(--border);
-    color: var(--text);
+    background-color: #ffffff;
+    color: var(--vert-sapin);
+    border: 1px solid var(--vert-noel);
 }
 
 .filter-btn.active {
-    background: var(--text);
-    color: white;
+    background-color: var(--vert-noel);
+    color: #ffffff;
 }
 
+/* =========================================
+   6. GRILLE ET CARTES CADEAUX
+   ========================================= */
 .gift-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1rem;
+    gap: 1.25rem;
+}
+
+.card {
+    background-color: var(--fond-carte);
+    border: 1px solid var(--bordure);
+    border-top: 4px solid var(--rouge-noel);
+    border-radius: 10px;
+    padding: 1.25rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
 }
 
 .gift-card {
@@ -140,8 +156,10 @@ button, .btn-secondary {
     gap: 1rem;
 }
 
+/* Quand le cadeau est réservé, la bordure haute passe au vert */
 .gift-card.is-reserved {
-    opacity: 0.7;
+    opacity: 0.72;
+    border-top-color: var(--vert-noel);
 }
 
 .gift-header {
@@ -152,17 +170,21 @@ button, .btn-secondary {
 }
 
 .gift-header h2 {
-    font-size: 1.15rem;
+    font-size: 1.1rem;
 }
 
 .price {
+    background-color: var(--rouge-clair);
+    color: var(--rouge-noel);
     font-weight: 700;
-    color: var(--accent);
+    font-size: 0.9rem;
+    padding: 0.2rem 0.65rem;
+    border-radius: 20px;
     white-space: nowrap;
 }
 
 .description {
-    color: var(--muted);
+    color: var(--texte-secondaire);
     font-size: 0.95rem;
 }
 
@@ -171,11 +193,109 @@ button, .btn-secondary {
     justify-content: space-between;
     align-items: center;
     padding-top: 0.75rem;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid #e5e7eb;
+}
+
+.reserve-form {
+    margin: 0;
+}
+
+/* =========================================
+   7. BOUTONS ET LIENS
+   ========================================= */
+button, .btn-secondary {
+    padding: 0.55rem 1rem;
+    border-radius: 6px;
+    border: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+button:hover {
+    transform: translateY(-1px);
+}
+
+.btn-primary {
+    background-color: var(--rouge-noel);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: var(--rouge-survol);
+}
+
+.btn-secondary {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+}
+
+.btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
+.btn-reserved {
+    background-color: var(--vert-clair);
+    color: var(--vert-sapin);
 }
 
 .link-btn {
-    color: var(--text);
+    color: var(--vert-sapin);
+    font-weight: 600;
     font-size: 0.9rem;
-    font-weight: 500;
+    text-decoration: none;
 }
+
+.link-btn:hover {
+    color: var(--rouge-noel);
+    text-decoration: underline;
+}
+
+/* =========================================
+   8. ANIMATION DES BOULES DE NEIGE
+   ========================================= */
+.neige {
+    position: fixed;
+    inset: 0;
+    pointer-events: none; /* Permet de cliquer à travers les boules */
+    overflow: hidden;
+    z-index: 999;
+}
+
+.boule {
+    position: absolute;
+    top: -20px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #ffffff 55%, #cbd5e1 100%);
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.15);
+    animation: tomber 9s linear infinite;
+}
+
+@keyframes tomber {
+    0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0.95;
+    }
+    50% {
+        transform: translateY(50vh) translateX(15px);
+    }
+    100% {
+        transform: translateY(105vh) translateX(-10px);
+        opacity: 0.4;
+    }
+}
+
+.boule:nth-child(1)  { left: 6%;  width: 8px;  height: 8px;  animation-duration: 8s;  animation-delay: 0s; }
+.boule:nth-child(2)  { left: 16%; width: 12px; height: 12px; animation-duration: 11s; animation-delay: 2s; }
+.boule:nth-child(3)  { left: 26%; width: 9px;  height: 9px;  animation-duration: 9s;  animation-delay: 4s; }
+.boule:nth-child(4)  { left: 37%; width: 13px; height: 13px; animation-duration: 12s; animation-delay: 1s; }
+.boule:nth-child(5)  { left: 48%; width: 8px;  height: 8px;  animation-duration: 7s;  animation-delay: 3s; }
+.boule:nth-child(6)  { left: 58%; width: 11px; height: 11px; animation-duration: 10s; animation-delay: 5s; }
+.boule:nth-child(7)  { left: 68%; width: 9px;  height: 9px;  animation-duration: 8s;  animation-delay: 1.5s; }
+.boule:nth-child(8)  { left: 78%; width: 13px; height: 13px; animation-duration: 11s; animation-delay: 3.5s; }
+.boule:nth-child(9)  { left: 88%; width: 8px;  height: 8px;  animation-duration: 9s;  animation-delay: 0.5s; }
+.boule:nth-child(10) { left: 95%; width: 11px; height: 11px; animation-duration: 10s; animation-delay: 2.5s; }
